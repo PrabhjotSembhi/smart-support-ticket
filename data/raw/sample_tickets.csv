@@ -1,4 +1,0 @@
-ticket_id,subject,body,label
-1,Can't login after password reset,"I reset my password but still can't login.",Login Issue
-2,Billing issue on invoice,"I was charged twice this month.",Billing
-3,Need to change address,"How to update my shipping address?",Account Support
