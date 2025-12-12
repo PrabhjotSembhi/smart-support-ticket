@@ -1,4 +1,4 @@
-Ticket ID,Ticket Subject,Ticket Description,label,cleaned
+ticket_id,Ticket Subject,Ticket Description,label,cleaned
 1,Product setup,"I'm having an issue with the {product_purchased}. Please assist.
 
 Your billing zip code is: 71701.
