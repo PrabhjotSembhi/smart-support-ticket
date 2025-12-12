@@ -64,13 +64,23 @@ def retrieve(query_text: str, top_k: int = 5) -> List[Dict]:
     q_emb = get_embedding(query_text)
     if not q_emb:
         return []
+    
 
-    # Query the collection
     result = collection.query(
-        query_embeddings=[q_emb],
-        n_results=top_k,
-        include=["metadatas", "documents", "distances", "ids"],
+    query_embeddings=[q_emb],            # or query_texts=[q] if you use text queries
+    n_results=top_k,
+    include=["documents", "metadatas", "distances"],   # remove 'ids'
     )
+
+# debug-print the raw response so we know the returned keys and shape
+    print("Query raw result keys:", list(result.keys()) if isinstance(result, dict) else type(result))
+    print("Query raw result (first item):", result if isinstance(result, dict) else repr(result))
+
+
+
+
+
+
 
     # defensive extraction
     ids = result.get("ids", [[]])[0] if result.get("ids") else []
@@ -102,3 +112,5 @@ if __name__ == "__main__":
     for i, r in enumerate(res, 1):
         print(f"{i}. id={r['id']} label={r['label']} dist={r['distance']:.4f}")
         print("   snippet:", r["document"][:200])
+
+
