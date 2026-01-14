@@ -10,6 +10,7 @@ dependencies = [
     "kagglehub>=0.3.13",
     "matplotlib>=3.10.7",
     "numpy>=2.3.5",
+    "openai>=2.15.0",
     "pandas>=2.3.3",
     "pytest>=9.0.2",
     "python-dotenv>=1.2.1",
